@@ -1,0 +1,16 @@
+[mariadb]
+wsrep_on=ON
+wsrep_provider=/usr/lib/galera/libgalera_smm.so
+
+wsrep_cluster_name=UniversidadCluster
+
+wsrep_cluster_address=gcomm://
+
+wsrep_node_name=ubuntu-db-1
+wsrep_node_address=192.168.20.130
+
+binlog_format=ROW
+default_storage_engine=InnoDB
+innodb_autoinc_lock_mode=2
+
+bind-address=0.0.0.0

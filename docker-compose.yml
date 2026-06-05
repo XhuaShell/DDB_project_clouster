@@ -1,7 +1,7 @@
 services:
   db_1:
     container_name: mariadb-fracmentacion-1
-    image: mariadb:12
+    build: ./node_1
     hostname: ubuntu-db-1
     environment:
       MARIADB_USER: user
@@ -19,7 +19,7 @@ services:
 
   db_2:
     container_name: mariadb-fracmentacion-2
-    image: mariadb:12
+    build: ./node_2
     hostname: ubuntu-db-2
     environment:
       MARIADB_USER: user
@@ -34,10 +34,12 @@ services:
       internal_network:
       lab_net_db:
         ipv4_address: 192.168.20.131
+    depends_on:
+      - db_1
 
   db_3:
     container_name: mariadb-fracmentacion-3
-    image: mariadb:12
+    build: ./node_3
     hostname: ubuntu-db-3
     environment:
       MARIADB_USER: user
@@ -52,6 +54,8 @@ services:
       internal_network:
       lab_net_db:
         ipv4_address: 192.168.20.132
+    depends_on:
+      - db_1
 
 networks:
   internal_network:
@@ -70,4 +74,3 @@ volumes:
   mariadb_1:
   mariadb_2:
   mariadb_3:
-
